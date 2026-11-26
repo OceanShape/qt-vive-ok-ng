@@ -4,4 +4,5 @@ function(add_qt_test name)
     add_test(NAME ${name} COMMAND ${name})
 endfunction()
 
+add_qt_test(tst_judge)
 add_qt_test(tst_mainwindow)

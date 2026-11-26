@@ -15,11 +15,16 @@ else()
     add_compile_options(-Wall -Wextra -Werror)
 endif()
 
+# 로직: 화면 없이 테스트할 수 있게 라이브러리로 둔다
+qt_add_library(core STATIC
+    src/core/judge.h src/core/judge.cpp)
+target_include_directories(core PUBLIC src)
+target_link_libraries(core PUBLIC Qt6::Core)
+
 # 화면 클래스도 라이브러리로 두고, 실행 파일에는 main.cpp만 둔다
 qt_add_library(appui STATIC
     src/app/mainwindow.h src/app/mainwindow.cpp)
-target_include_directories(appui PUBLIC src)
-target_link_libraries(appui PUBLIC Qt6::Widgets)
+target_link_libraries(appui PUBLIC core Qt6::Widgets)
 
 qt_add_executable(app src/app/main.cpp)
 target_link_libraries(app PRIVATE appui)
